@@ -1,4 +1,4 @@
-## 📌 Save
+## 📌 saveWifi
 ### ✔️ DB에 객체 저장 
 
 </br>
@@ -85,9 +85,15 @@
     }
 
 </details>
-</code>
+
 </br>
 
+## 📌 PublicWifiRequest
+### ✔️ 파싱한 데이터를 담은 DTO 객체 
+
+</br>
+
+### 💻 code
 <details>
 <summary>PublicWifiRequest.java</summary>
 
@@ -133,6 +139,14 @@
 }
 </details>
 
+</br>
+
+## 📌 saveXY
+### ✔️ 현재 위치 히스토리를 테이블에 저장
+
+</br>
+
+### 💻 code
 <details>
 <summary>WifiService.java - saveXY</summary>
 
@@ -199,6 +213,15 @@
     }
 
 </details>
+
+</br>
+
+## 📌 getHistoryList
+### ✔️ 저장된 히스토리 값 리스트 조회 로직 구현
+
+</br>
+
+### 💻 code
 
 <details>
 <summary>WifiService - getHistoryList</summary>
@@ -269,6 +292,15 @@
     }
 
 </details>
+
+</br>
+
+## 📌 getDistanceFromPublicWifi
+### ✔️ (현재 위치 ~ 각 wifi 위치) 거리 구하고 거리 테이블에 저장 로직 구현 - 거리 구하기 
+
+</br>
+
+### 💻 code
 
 <details>
 <summary>WifiSave - getDistanceFromPublicWifi</summary>
@@ -345,6 +377,15 @@
 
 </details>
 
+</br>
+
+## 📌 saveDistance
+### ✔️ (현재 위치 ~ 각 wifi 위치) 거리 구하고 거리 테이블에 저장 로직 구현 - 저장 
+
+</br>
+
+### 💻 code
+
 <details>
 <summary>WifiSerivce - saveDistance</summary>
 
@@ -411,6 +452,16 @@
     }
 
 </details>
+
+</br>
+
+
+## 📌 getClosest20
+### ✔️ 거리 테이블, wifi 테이블 조인 후 asc해서 20개 리스트 반환하는 로직 구현
+
+</br>
+
+### 💻 code
 
 <details>
 <summary>WifiService - getClosest20</summary>
