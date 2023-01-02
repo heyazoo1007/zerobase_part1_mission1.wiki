@@ -5,7 +5,7 @@
 
 ### 💻 code
 <details>
-<summary>WifiService.java</summary>
+<summary>WifiService.java - saveWifi</summary>
 
     public class WifiService {
 
@@ -131,4 +131,141 @@
         this.workTime = workTime;
     }
 }
+</details>
+
+<details>
+<summary>WifiService.java - saveXY</summary>
+
+    public void saveXY(HistoryRequest historyRequest) {
+        String url = "jdbc:mariadb://localhost:3306/testdb1";
+        String dbUserId = "user";
+        String dbPassword = "password";
+
+        try {
+            Class.forName("org.mariadb.jdbc.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+
+        Connection connection = null;
+        PreparedStatement preparedStatement = null;
+        ResultSet rs = null;
+
+        try {
+            connection = DriverManager.getConnection(url, dbUserId, dbPassword);
+
+            String sql = "insert into history(x, y, created_time) " +
+                    "values (?, ?, ?); ";
+
+            preparedStatement = connection.prepareStatement(sql);
+            preparedStatement.setFloat(1, historyRequest.getX());
+            preparedStatement.setFloat(2, historyRequest.getY());
+            preparedStatement.setString(3, String.valueOf(historyRequest.getCreatedTime()));
+
+            int affected = preparedStatement.executeUpdate();
+
+            if (affected > 0) {
+                System.out.println("저장 성공");
+            } else {
+                System.out.println("저장 실패");
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        } finally { // 아래는 무조건 실행되어야 하므로
+            try {
+                if (rs != null && !rs.isClosed()) {
+                    rs.close();
+                }
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+
+            try {
+                if (preparedStatement != null && !preparedStatement.isClosed()) {
+                    preparedStatement.close();
+                }
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+
+            try {
+                if (connection != null && !connection.isClosed()) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        }
+    }
+
+</details>
+
+<details>
+<summary>WifiService - getHistoryList</summary>
+     public List<HistoryResponse> getHistoryList() {
+        List<HistoryResponse> historyResponseDtoList = new ArrayList<>();
+
+        String url = "jdbc:mariadb://localhost:3306/testdb1";
+        String dbUserId = "user";
+        String dbPassword = "password";
+
+        try {
+            Class.forName("org.mariadb.jdbc.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+
+        Connection connection = null;
+        PreparedStatement preparedStatement = null;
+        ResultSet rs = null;
+
+        try {
+            connection = DriverManager.getConnection(url, dbUserId, dbPassword);
+
+            String sql = "select * from history order by history_id desc";
+
+            preparedStatement = connection.prepareStatement(sql);
+
+            rs = preparedStatement.executeQuery();
+
+            while (rs.next()) {
+                HistoryResponse historyResponseDto = HistoryResponse.builder()
+                        .id(rs.getInt("history_id"))
+                        .x(rs.getFloat("x"))
+                        .y(rs.getFloat("y"))
+                        .createdTime(rs.getString("created_time"))
+                        .build();
+
+                historyResponseDtoList.add(historyResponseDto);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        } finally { // 아래는 무조건 실행되어야 하므로
+            try {
+                if (rs != null && !rs.isClosed()) {
+                    rs.close();
+                }
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+
+            try {
+                if (preparedStatement != null && !preparedStatement.isClosed()) {
+                    preparedStatement.close();
+                }
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+
+            try {
+                if (connection != null && !connection.isClosed()) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        return historyResponseDtoList;
+    }
+
 </details>
