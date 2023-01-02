@@ -233,7 +233,7 @@ public class HistoryRequest {
 ----
 
 ## 📌 getHistoryList
-### ✔️ 저장된 히스토리 값 리스트 조회 로직 구현
+### ✔️ 저장된 히스토리 값 리스트 조회 로직
 
 </br>
 
@@ -551,7 +551,7 @@ public class GetDistanceFromPublicWifiResponse {
 ----
 
 ## 📌 getClosest20
-### ✔️ 거리 테이블, wifi 테이블 조인 후 asc해서 20개 리스트 반환하는 로직 구현
+### ✔️ 거리 테이블, wifi 테이블 조인 후 asc해서 20개 리스트 반환하는 로직
 
 </br>
 
