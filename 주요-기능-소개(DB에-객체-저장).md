@@ -86,15 +86,7 @@
 
 </details>
 
-----
-</br>
 
-## 📌 PublicWifiRequest
-### ✔️ 파싱한 데이터를 담은 DTO 객체 
-
-</br>
-
-### 💻 code
 <details>
 <summary>PublicWifiRequest.java</summary>
 
@@ -216,6 +208,25 @@
     }
 
 </details>
+<details>
+<summary>HistoryRequest.java</summary>
+<pre><code>
+@Getter
+@Setter
+public class HistoryRequest {
+    private Float x;
+    private Float y;
+    private LocalDateTime createdTime;
+
+    @Builder
+    public HistoryRequest(Float x, Float y, LocalDateTime createdTime) {
+        this.x = x;
+        this.y = y;
+        this.createdTime = createdTime;
+    }
+}
+</pre></code>
+</details>
 
 </br>
 
@@ -230,6 +241,7 @@
 
 <details>
 <summary>WifiService - getHistoryList</summary>
+<pre><code>
      public List<HistoryResponse> getHistoryList() {
         List<HistoryResponse> historyResponseDtoList = new ArrayList<>();
 
@@ -295,7 +307,29 @@
         }
         return historyResponseDtoList;
     }
+</pre></code>
+</details>
+<details>
+<summary>HistoryRespone.java</summary>
+<pre><code>
+@Getter
+@Setter
+public class HistoryResponse {
 
+    private Integer id;
+    private Float x;
+    private Float y;
+    private String createdTime;
+
+    @Builder
+    public HistoryResponse(Integer id, Float x, Float y, String createdTime) {
+        this.id = id;
+        this.x = x;
+        this.y = y;
+        this.createdTime = createdTime;
+    }
+}
+</pre></code>
 </details>
 
 </br>
@@ -308,7 +342,6 @@
 </br>
 
 ### 💻 code
-
 <details>
 <summary>WifiSave - getDistanceFromPublicWifi</summary>
 
@@ -383,6 +416,40 @@
     }
 
 </details>
+<details>
+<summary>GetDistanceFromPublicWifiRequest.java</summary>
+<pre><code>
+@Getter
+@Setter
+public class GetDistanceFromPublicWifiRequest {
+    private Float LAT;
+    private Float LNT;
+
+    @Builder
+    public GetDistanceFromPublicWifiRequest(Float LAT, Float LNT) {
+        this.LAT = LAT;
+        this.LNT = LNT;
+    }
+}
+</pre></code>
+</details>
+<details>
+<summary>GetDistanceFromPublicWifiResponse.java</summary>
+<pre><code>
+@Getter
+@Setter
+public class GetDistanceFromPublicWifiResponse {
+    private Double distance;
+    private String manageNo;
+
+    @Builder
+    public GetDistanceFromPublicWifiResponse(Double distance, String manageNo) {
+        this.distance = distance;
+        this.manageNo = manageNo;
+    }
+}
+</pre></code>
+</details>
 
 </br>
 
@@ -394,7 +461,6 @@
 </br>
 
 ### 💻 code
-
 <details>
 <summary>WifiSerivce - saveDistance</summary>
 
@@ -460,6 +526,24 @@
 
     }
 
+</details>
+
+<details>
+<summary>GetDistanceFromPublicWifiResponse.java</summary>
+<pre><code>
+@Getter
+@Setter
+public class GetDistanceFromPublicWifiResponse {
+    private Double distance;
+    private String manageNo;
+
+    @Builder
+    public GetDistanceFromPublicWifiResponse(Double distance, String manageNo) {
+        this.distance = distance;
+        this.manageNo = manageNo;
+    }
+}
+</pre></code>
 </details>
 
 </br>
@@ -563,4 +647,26 @@
     }
 }
 
+</details>
+<details>
+<summary>PublicWifiResponse.java</summary>
+<pre><code>
+@Getter
+@Setter
+public class HistoryResponse {
+
+    private Integer id;
+    private Float x;
+    private Float y;
+    private String createdTime;
+
+    @Builder
+    public HistoryResponse(Integer id, Float x, Float y, String createdTime) {
+        this.id = id;
+        this.x = x;
+        this.y = y;
+        this.createdTime = createdTime;
+    }
+}
+</pre></code>
 </details>
