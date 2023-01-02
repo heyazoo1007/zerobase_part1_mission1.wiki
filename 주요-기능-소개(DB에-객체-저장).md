@@ -638,13 +638,6 @@ public class GetDistanceFromPublicWifiResponse {
         }
         return publicWifiResponseDtoList;
     }
-
-    private static double calculateDistance(Float x1, Float y1, Float x2, Float y2) {
-        double dy = Math.pow(Math.abs(y2 - y1), 2);
-        double dx = Math.pow(Math.abs(x2 - x1), 2);
-
-        return Math.sqrt(dx + dy);
-    }
 }
 
 </details>
