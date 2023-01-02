@@ -337,7 +337,7 @@ public class HistoryResponse {
 ----
 
 ## 📌 getDistanceFromPublicWifi
-### ✔️ (현재 위치 ~ 각 wifi 위치) 거리 구하고 거리 테이블에 저장 로직 구현 - 거리 구하기 
+### ✔️ (현재 위치 ~ 각 wifi 위치) 거리 구하고 거리 테이블에 저장 로직 - 거리 구하기 
 
 </br>
 
@@ -456,7 +456,7 @@ public class GetDistanceFromPublicWifiResponse {
 ----
 
 ## 📌 saveDistance
-### ✔️ (현재 위치 ~ 각 wifi 위치) 거리 구하고 거리 테이블에 저장 로직 구현 - 저장 
+### ✔️ (현재 위치 ~ 각 wifi 위치) 거리 구하고 거리 테이블에 저장 로직 - 저장 
 
 </br>
 
